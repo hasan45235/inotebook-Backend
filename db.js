@@ -1,13 +1,19 @@
 const mongoose = require("mongoose");
 
-const mongoURI = process.env.MONGO_URI;
+const connectToMongo = async () => {
+  const mongoURI = process.env.MONGO_URI;
 
-const connectToMongo = () => {
+  if (!mongoURI) {
+    console.error("Error connecting to MongoDB: MONGO_URI is not set in environment variables");
+    process.exit(1);
+  }
+
   try {
-    mongoose.connect(mongoURI);
+    await mongoose.connect(mongoURI);
     console.log("Connected to MongoDB successfully");
   } catch (error) {
-    console.error("Error connecting to MongoDB:", error);
+    console.error("Error connecting to MongoDB:", error.message);
+    process.exit(1);
   }
 };
 
