@@ -3,10 +3,13 @@ const connectToMongo = require('./db');
 const express = require('express');
 const cors = require('cors');
 
-connectToMongo();
+if (!process.env.JWT_SECRET) {
+    console.error("JWT_SECRET is not set in environment variables");
+    process.exit(1);
+}
 
 const app = express();
-const port = 5000;
+const port = process.env.PORT || 5000;
 
 
 app.use(express.json());
@@ -20,6 +23,9 @@ app.get('/', (req, res) => {
     res.send("Hello World!");
 });
 
-app.listen(port, () => {
-    console.log(`Server is running on port ${port}`);
-});
+(async () => {
+    await connectToMongo();
+    app.listen(port, () => {
+        console.log(`Server is running on port ${port}`);
+    });
+})();

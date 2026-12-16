@@ -12,7 +12,7 @@ router.get('/createuser', (req, res) => {
     res.send('Create user endpoint is working!');
 });
 
-const JWT_SECRET = "hasanpowerlifter";
+const JWT_SECRET = process.env.JWT_SECRET;
 
 // Post Method for creating user
 router.post('/createuser', [
